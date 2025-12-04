@@ -1,0 +1,46 @@
+# Общие системные файлы
+Thumbs.db
+.DS_Store
+*.log
+
+# Файлы IDE/редакторов
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Файлы сборки и зависимости
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+**/build/
+**/.next/
+**/out/
+
+# Файлы пакетных менеджеров
+**/package-lock.json
+**/yarn.lock
+**/pnpm-lock.yaml
+**/bun.lockb
+
+# Файлы окружения и секреты (НИКОГДА не коммитьте!)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+appsettings.Development.json
+appsettings.Staging.json
+appsettings.Production.json
+*.pfx
+*.pem
+*.cer
+
+# Файлы пользователей
+*.user
+*.suo
+
+# Временные файлы
+tmp/
+temp/

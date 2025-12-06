@@ -18,6 +18,24 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 
+// CORS policies
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowFrontend",
+        builder => builder
+            .WithOrigins("http://localhost:5174", "http://localhost:5173")
+            .AllowAnyHeader()
+            .AllowAnyMethod());
+    
+    // Добавляем политику для Gateway
+    options.AddPolicy("AllowGateway",
+        builder => builder
+            .WithOrigins("http://localhost:5000") // API Gateway
+            .AllowAnyHeader()
+            .AllowAnyMethod()
+            .AllowCredentials());
+});
+
 // Configure JWT Authentication
 builder.Services.AddJwtAuthentication(builder.Configuration);
 
@@ -36,6 +54,11 @@ app.UseHttpsRedirection();
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 
 app.UseAuthentication();
+
+// Используем CORS политики
+app.UseCors("AllowGateway"); // Добавляем перед UseAuthorization
+app.UseCors("AllowFrontend"); // Если нужно использовать обе политики
+
 app.UseAuthorization();
 app.MapControllers();
 
